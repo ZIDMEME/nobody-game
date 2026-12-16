@@ -10,7 +10,7 @@ function prepare(room){
  // original static position with a feathered sample of adjacent painted sky.
  plane=make(76,51);let p=plane.getContext('2d');p.save();p.beginPath();
  [[0,18],[72,4],[45,39],[25,32],[5,46],[12,26]].forEach(([x,y],i)=>i?p.lineTo(x,y):p.moveTo(x,y));p.closePath();p.clip();p.drawImage(room,1054,130,76,51,0,0,76,51);p.restore();
- let patch=make(110,80),q=patch.getContext('2d');q.drawImage(room,1030,81,110,43,0,0,110,80);q.globalCompositeOperation='destination-in';let m=q.createRadialGradient(55,40,22,55,40,62);m.addColorStop(0,'#000');m.addColorStop(.58,'#000');m.addColorStop(1,'transparent');q.fillStyle=m;q.fillRect(0,0,110,80);c.drawImage(patch,1038,115);
+ let patch=make(132,94),q=patch.getContext('2d');q.drawImage(room,1030,81,110,43,0,0,132,94);q.globalCompositeOperation='destination-in';q.save();q.translate(66,47);q.scale(66,47);let m=q.createRadialGradient(0,0,0,0,0,1);m.addColorStop(0,'#000');m.addColorStop(.67,'#000');m.addColorStop(1,'transparent');q.fillStyle=m;q.fillRect(-1,-1,2,2);q.restore();c.drawImage(patch,1026,108);
 }
 function glow(c,x,y,r,color,strength){c.save();c.globalAlpha=strength;let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.restore()}
 function pathWindows(c){c.beginPath();[[652,81,238,71],[652,167,238,149],[920,80,354,332],[1300,81,47,70],[1300,166,43,207]].forEach(a=>c.rect(...a));c.clip()}
